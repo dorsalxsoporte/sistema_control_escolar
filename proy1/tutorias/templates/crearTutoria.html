@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Registrar Tutoría{% endblock %}
+
+{% block contenido %}
+<div class="card shadow-sm col-lg-8">
+    <div class="card-header bg-warning text-dark fw-bold">Registro de Sesión de Tutoría</div>
+    <div class="card-body">
+        <form action="" method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Guardar Sesión</button>
+            <a href="{% url 'listarTutorias' %}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

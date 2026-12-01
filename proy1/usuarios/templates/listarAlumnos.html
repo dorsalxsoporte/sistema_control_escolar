@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Alumnos - Control Escolar{% endblock %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Catálogo de Alumnos</h2>
+    <a href="{% url 'crearAlumno' %}" class="btn btn-primary">
+        <i class="fas fa-user-plus me-1"></i> Nuevo Alumno
+    </a>
+</div>
+
+{% if alumnos %}
+<div class="card shadow-sm">
+    <div class="card-body table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>Matrícula</th>
+                    <th>Nombre Completo</th>
+                    <th>Correo</th>
+                    <th>Semestre</th>
+                    <th>Carrera</th>
+                    <th>Opciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in alumnos %}
+                <tr>
+                    <td><span class="badge bg-primary">{{ item.matricula }}</span></td>
+                    <td>{{ item.nombre }} {{ item.apellidos }}</td>
+                    <td>{{ item.correo }}</td>
+                    <td>{{ item.semestre }}°</td>
+                    <td>{{ item.carrera.nombre }}</td>
+                    <td>
+                        <a href="{% url 'editarAlumno' item.id %}" class="btn btn-sm btn-secondary">Editar</a>
+                        <a href="{% url 'eliminarAlumno' item.id %}" class="btn btn-sm btn-danger">Eliminar</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% else %}
+<div class="alert alert-warning">No hay alumnos registrados en la base de datos.</div>
+{% endif %}
+{% endblock %}

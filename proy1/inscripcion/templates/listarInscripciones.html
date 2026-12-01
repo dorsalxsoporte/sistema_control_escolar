@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Inscripciones - Control Escolar{% endblock %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Carga Académica e Inscripciones</h2>
+    <a href="{% url 'crearInscripcion' %}" class="btn btn-primary">
+        <i class="fas fa-plus-circle me-1"></i> Nueva Inscripción
+    </a>
+</div>
+
+{% if inscripciones %}
+<div class="card shadow-sm">
+    <div class="card-body table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>Alumno</th>
+                    <th>Materia</th>
+                    <th>Aula</th>
+                    <th>Periodo</th>
+                    <th>Fecha</th>
+                    <th>Opciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in inscripciones %}
+                <tr>
+                    <td>{{ item.alumno }}</td>
+                    <td>{{ item.materia.nombre }}</td>
+                    <td>{{ item.aula }}</td>
+                    <td><span class="badge bg-info text-dark">{{ item.periodo }}</span></td>
+                    <td>{{ item.fecha_inscripcion }}</td>
+                    <td>
+                        <a href="{% url 'editarInscripcion' item.id %}" class="btn btn-sm btn-secondary">Editar</a>
+                        <a href="{% url 'eliminarInscripcion' item.id %}" class="btn btn-sm btn-danger">Eliminar</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% else %}
+<div class="alert alert-warning">No hay inscripciones registradas. Asegúrate de registrar primero alumnos, materias y aulas.</div>
+{% endif %}
+{% endblock %}

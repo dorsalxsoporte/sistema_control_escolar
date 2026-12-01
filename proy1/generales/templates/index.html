@@ -1,0 +1,215 @@
+{% extends 'base.html' %}
+
+{% block titulo %}
+    Inicio - Sistema de Control Escolar
+{% endblock %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h2 mb-0">Panel de Control Escolar</h1>
+        <p class="text-muted mb-0">Bienvenido, <strong>{{ request.user.username }}</strong>. Resumen general del sistema.</p>
+    </div>
+    <span class="badge bg-success fs-6"><i class="fas fa-database me-1"></i> PostgreSQL Activo</span>
+</div>
+
+<!-- Fila 1: Estructura Académica (Catálogos) -->
+<h6 class="text-uppercase text-muted fw-bold mb-3"><i class="fas fa-folder-open me-1"></i> Estructura Académica</h6>
+<div class="row">
+    <div class="col-xl-3 col-md-6">
+        <div class="card bg-primary text-white mb-4 shadow-sm">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="small text-white-50 text-uppercase fw-bold">Carreras</div>
+                    <div class="h2 mb-0 fw-bold">{{ total_carreras }}</div>
+                </div>
+                <i class="fas fa-university fa-2x text-white-50"></i>
+            </div>
+            <div class="card-footer d-flex align-items-center justify-content-between">
+                <a class="small text-white stretched-link" href="{% url 'listarCarreras' %}">Ver carreras</a>
+                <div class="small text-white"><i class="fas fa-angle-right"></i></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="card bg-warning text-dark mb-4 shadow-sm">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="small text-uppercase fw-bold opacity-75">Planes de Estudio</div>
+                    <div class="h2 mb-0 fw-bold">{{ total_planes }}</div>
+                </div>
+                <i class="fas fa-book fa-2x opacity-50"></i>
+            </div>
+            <div class="card-footer d-flex align-items-center justify-content-between">
+                <a class="small text-dark stretched-link" href="{% url 'listarPlanes' %}">Ver planes</a>
+                <div class="small text-dark"><i class="fas fa-angle-right"></i></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="card bg-success text-white mb-4 shadow-sm">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="small text-white-50 text-uppercase fw-bold">Materias</div>
+                    <div class="h2 mb-0 fw-bold">{{ total_materias }}</div>
+                </div>
+                <i class="fas fa-book-open fa-2x text-white-50"></i>
+            </div>
+            <div class="card-footer d-flex align-items-center justify-content-between">
+                <a class="small text-white stretched-link" href="{% url 'listarMaterias' %}">Ver materias</a>
+                <div class="small text-white"><i class="fas fa-angle-right"></i></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="card bg-danger text-white mb-4 shadow-sm">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="small text-white-50 text-uppercase fw-bold">Aulas</div>
+                    <div class="h2 mb-0 fw-bold">{{ total_aulas }}</div>
+                </div>
+                <i class="fas fa-door-open fa-2x text-white-50"></i>
+            </div>
+            <div class="card-footer d-flex align-items-center justify-content-between">
+                <a class="small text-white stretched-link" href="{% url 'listarAulas' %}">Ver aulas</a>
+                <div class="small text-white"><i class="fas fa-angle-right"></i></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Fila 2: Gestión Escolar -->
+<h6 class="text-uppercase text-muted fw-bold mb-3 mt-1"><i class="fas fa-users-cog me-1"></i> Gestión Escolar</h6>
+<div class="row">
+    <div class="col-xl-3 col-md-6">
+        <div class="card border-start border-primary border-4 mb-4 shadow-sm">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="small text-primary text-uppercase fw-bold">Alumnos</div>
+                    <div class="h2 mb-0 fw-bold">{{ total_alumnos }}</div>
+                </div>
+                <i class="fas fa-user-graduate fa-2x text-primary opacity-50"></i>
+            </div>
+            <div class="card-footer bg-white d-flex align-items-center justify-content-between">
+                <a class="small text-primary stretched-link text-decoration-none" href="{% url 'listarAlumnos' %}">Gestionar alumnos</a>
+                <i class="fas fa-angle-right text-primary"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="card border-start border-dark border-4 mb-4 shadow-sm">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="small text-dark text-uppercase fw-bold">Docentes</div>
+                    <div class="h2 mb-0 fw-bold">{{ total_docentes }}</div>
+                </div>
+                <i class="fas fa-user-tie fa-2x text-dark opacity-50"></i>
+            </div>
+            <div class="card-footer bg-white d-flex align-items-center justify-content-between">
+                <a class="small text-dark stretched-link text-decoration-none" href="{% url 'listarDocentes' %}">Gestionar docentes</a>
+                <i class="fas fa-angle-right text-dark"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="card border-start border-success border-4 mb-4 shadow-sm">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="small text-success text-uppercase fw-bold">Inscripciones</div>
+                    <div class="h2 mb-0 fw-bold">{{ total_inscripciones }}</div>
+                </div>
+                <i class="fas fa-file-signature fa-2x text-success opacity-50"></i>
+            </div>
+            <div class="card-footer bg-white d-flex align-items-center justify-content-between">
+                <a class="small text-success stretched-link text-decoration-none" href="{% url 'listarInscripciones' %}">Ver inscripciones</a>
+                <i class="fas fa-angle-right text-success"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6">
+        <div class="card border-start border-warning border-4 mb-4 shadow-sm">
+            <div class="card-body d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="small text-warning text-uppercase fw-bold">Tutorías</div>
+                    <div class="h2 mb-0 fw-bold">{{ total_tutorias }}</div>
+                </div>
+                <i class="fas fa-chalkboard-teacher fa-2x text-warning opacity-50"></i>
+            </div>
+            <div class="card-footer bg-white d-flex align-items-center justify-content-between">
+                <a class="small text-dark stretched-link text-decoration-none" href="{% url 'listarTutorias' %}">Ver tutorías</a>
+                <i class="fas fa-angle-right text-dark"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Fila 3: Accesos Rápidos y Últimas Inscripciones -->
+<div class="row mt-2">
+    <div class="col-lg-4 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-dark text-white fw-bold">
+                <i class="fas fa-bolt me-1 text-warning"></i> Acciones Rápidas
+            </div>
+            <div class="card-body d-grid gap-2">
+                <a href="{% url 'crearAlumno' %}" class="btn btn-outline-primary text-start">
+                    <i class="fas fa-user-plus me-2"></i>Registrar Nuevo Alumno
+                </a>
+                <a href="{% url 'crearDocente' %}" class="btn btn-outline-dark text-start">
+                    <i class="fas fa-user-tie me-2"></i>Registrar Nuevo Docente
+                </a>
+                <a href="{% url 'crearInscripcion' %}" class="btn btn-outline-success text-start">
+                    <i class="fas fa-file-signature me-2"></i>Nueva Inscripción de Materia
+                </a>
+                <a href="{% url 'crearTutoria' %}" class="btn btn-outline-warning text-dark text-start">
+                    <i class="fas fa-chalkboard-teacher me-2"></i>Agendar Sesión de Tutoría
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-dark text-white fw-bold d-flex justify-content-between align-items-center">
+                <span><i class="fas fa-clock me-1 text-info"></i> Últimas Inscripciones Registradas</span>
+                <a href="{% url 'listarInscripciones' %}" class="btn btn-sm btn-outline-light">Ver todas</a>
+            </div>
+            <div class="card-body">
+                {% if inscripciones_recientes %}
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Alumno</th>
+                                <th>Materia</th>
+                                <th>Aula</th>
+                                <th>Periodo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in inscripciones_recientes %}
+                            <tr>
+                                <td>{{ item.alumno }}</td>
+                                <td>{{ item.materia.nombre }}</td>
+                                <td><span class="badge bg-secondary">{{ item.aula.clave }}</span></td>
+                                <td><span class="badge bg-info text-dark">{{ item.periodo }}</span></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="alert alert-info mb-0">
+                    Aún no hay inscripciones registradas. Usa los accesos rápidos para dar de alta alumnos e inscribir materias.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Formulario de Plan de Estudio{% endblock %}
+
+{% block contenido %}
+<div class="card shadow-sm col-lg-8">
+    <div class="card-header bg-warning text-dark fw-bold">Datos del Plan de Estudio</div>
+    <div class="card-body">
+        <form action="" method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a href="{% url 'listarPlanes' %}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

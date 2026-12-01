@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Formulario de Aula{% endblock %}
+
+{% block contenido %}
+<div class="card shadow-sm col-lg-8">
+    <div class="card-header bg-danger text-white fw-bold">Datos del Aula</div>
+    <div class="card-body">
+        <form action="" method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-danger">Guardar</button>
+            <a href="{% url 'listarAulas' %}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

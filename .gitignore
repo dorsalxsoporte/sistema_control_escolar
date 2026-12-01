@@ -1,0 +1,7 @@
+mientorno/
+__pycache__/
+*.py[cod]
+*.sqlite3
+dbsdycn.sqlite3
+.env
+.vscode/

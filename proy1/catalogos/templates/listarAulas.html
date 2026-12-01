@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Aulas - Control Escolar{% endblock %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Catálogo de Aulas</h2>
+    <a href="{% url 'crearAulas' %}" class="btn btn-primary">
+        <i class="fas fa-plus-circle me-1"></i> Nueva Aula
+    </a>
+</div>
+
+{% if aulas %}
+<div class="card shadow-sm overflow-hidden">
+    <div class="card-body table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>Clave</th>
+                    <th>Nombre</th>
+                    <th>Edificio</th>
+                    <th>Capacidad</th>
+                    <th>Opciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in aulas %}
+                <tr>
+                    <td><span class="badge bg-danger">{{ item.clave }}</span></td>
+                    <td>{{ item.nombre }}</td>
+                    <td>{{ item.edificio }}</td>
+                    <td>{{ item.capacidad }} alumnos</td>
+                    <td>
+                        <a href="{% url 'editarAulas' item.id %}" class="btn btn-sm btn-secondary">Editar</a>
+                        <a href="{% url 'eliminarAulas' item.id %}" class="btn btn-sm btn-danger">Eliminar</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% else %}
+<div class="alert alert-warning">No hay aulas registradas en la base de datos.</div>
+{% endif %}
+{% endblock %}

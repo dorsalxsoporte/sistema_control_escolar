@@ -1,0 +1,3 @@
+Usuario django: admin
+contraseña: 12345
+contraseña postgresql: 12345
